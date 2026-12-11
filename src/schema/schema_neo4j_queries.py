@@ -102,7 +102,7 @@ def get_entity(neo4j_driver, uuid):
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(execute_readonly_tx, query)
+        record = session.execute_read(execute_readonly_tx, query)
 
         if record and record[record_field_name]:
             # Convert the neo4j node into Python dict
@@ -211,7 +211,7 @@ def get_children(neo4j_driver, uuid, property_key = None):
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(execute_readonly_tx, query)
+        record = session.execute_read(execute_readonly_tx, query)
 
         if record and record[record_field_name]:
             if property_key:
@@ -262,7 +262,7 @@ def get_parents(neo4j_driver, uuid, property_key = None):
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(execute_readonly_tx, query)
+        record = session.execute_read(execute_readonly_tx, query)
 
         if record and record[record_field_name]:
             if property_key:
@@ -319,7 +319,7 @@ def get_siblings(neo4j_driver, uuid, property_key=None):
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(execute_readonly_tx, query)
+        record = session.execute_read(execute_readonly_tx, query)
 
         if record and record[record_field_name]:
             if property_key:
@@ -375,7 +375,7 @@ def get_tuplets(neo4j_driver, uuid, property_key=None):
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(execute_readonly_tx, query)
+        record = session.execute_read(execute_readonly_tx, query)
 
         if record and record[record_field_name]:
             if property_key:
@@ -425,7 +425,7 @@ def get_ancestors(neo4j_driver, uuid, property_key = None):
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(execute_readonly_tx, query)
+        record = session.execute_read(execute_readonly_tx, query)
 
         if record and record[record_field_name]:
             if property_key:
@@ -476,7 +476,7 @@ def get_descendants(neo4j_driver, uuid, property_key = None):
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(execute_readonly_tx, query)
+        record = session.execute_read(execute_readonly_tx, query)
 
         if record and record[record_field_name]:
             if property_key:
@@ -526,7 +526,7 @@ def get_collections(neo4j_driver, uuid, property_key = None):
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(execute_readonly_tx, query)
+        record = session.execute_read(execute_readonly_tx, query)
 
         if record and record[record_field_name]:
             if property_key:
@@ -575,7 +575,7 @@ def get_uploads(neo4j_driver, uuid, property_key = None):
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(execute_readonly_tx, query)
+        record = session.execute_read(execute_readonly_tx, query)
         if record and record[record_field_name]:
             if property_key:
                 # Just return the list of property values from each entity node
@@ -629,7 +629,7 @@ def get_dataset_direct_ancestors(neo4j_driver, uuid, property_key = None, proper
 
     # Sessions will often be created and destroyed using a with block context
     with neo4j_driver.session() as session:
-        record = session.read_transaction(execute_readonly_tx, query)
+        record = session.execute_read(execute_readonly_tx, query)
 
         if record and record[record_field_name]:
             if property_key:
@@ -674,7 +674,7 @@ def get_dataset_donor_organs_info(neo4j_driver, dataset_uuid):
         logger.debug(ds_donors_organs_query)
 
         with neo4j_driver.session() as session:
-            record = session.read_transaction(execute_readonly_tx
+            record = session.execute_read(execute_readonly_tx
                                               , ds_donors_organs_query)
 
     return record['donorOrganSet'] if record and record['donorOrganSet'] else []
@@ -702,7 +702,7 @@ def get_entity_type(neo4j_driver, entity_uuid: str) -> str:
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(execute_readonly_tx, query)
+        record = session.execute_read(execute_readonly_tx, query)
         if record and len(record) == 1:
             return record[0]
 
@@ -731,7 +731,7 @@ def get_entity_creation_action_activity(neo4j_driver, entity_uuid: str) -> str:
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(execute_readonly_tx, query)
+        record = session.execute_read(execute_readonly_tx, query)
         if record and len(record) == 1:
             return record[0]
 
@@ -1001,7 +1001,7 @@ def get_previous_revision_uuid(neo4j_driver, uuid):
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(execute_readonly_tx, query)
+        record = session.execute_read(execute_readonly_tx, query)
 
         if record and record[record_field_name]:
             result = record[record_field_name]
@@ -1037,7 +1037,7 @@ def get_previous_revision_uuids(neo4j_driver, uuid):
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(execute_readonly_tx, query)
+        record = session.execute_read(execute_readonly_tx, query)
 
         if record and record[record_field_name]:
             result = record[record_field_name]
@@ -1073,7 +1073,7 @@ def get_next_revision_uuid(neo4j_driver, uuid):
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(execute_readonly_tx, query)
+        record = session.execute_read(execute_readonly_tx, query)
 
         if record and record[record_field_name]:
             result = record[record_field_name]
@@ -1109,7 +1109,7 @@ def get_next_revision_uuids(neo4j_driver, uuid):
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(execute_readonly_tx, query)
+        record = session.execute_read(execute_readonly_tx, query)
 
         if record and record[record_field_name]:
             result = record[record_field_name]
@@ -1149,7 +1149,7 @@ def get_collection_associated_datasets(neo4j_driver, uuid, property_key = None):
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(execute_readonly_tx, query)
+        record = session.execute_read(execute_readonly_tx, query)
 
         if record and record[record_field_name]:
             if property_key:
@@ -1203,7 +1203,7 @@ def get_dataset_collections(neo4j_driver, uuid, property_key = None, properties_
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(execute_readonly_tx, query)
+        record = session.execute_read(execute_readonly_tx, query)
 
         if record and record[record_field_name]:
             if property_key:
@@ -1242,7 +1242,7 @@ def get_publication_associated_collection(neo4j_driver, uuid):
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(execute_readonly_tx, query)
+        record = session.execute_read(execute_readonly_tx, query)
 
         if record and record[record_field_name]:
             # Convert the neo4j node into Python dict
@@ -1319,7 +1319,7 @@ def get_dataset_upload(neo4j_driver, uuid, properties_to_exclude = []):
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(execute_readonly_tx, query)
+        record = session.execute_read(execute_readonly_tx, query)
 
         if record and record[record_field_name]:
             # Convert the node to a dict
@@ -1368,7 +1368,7 @@ def get_collection_datasets(neo4j_driver, uuid, properties_to_exclude = []):
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(execute_readonly_tx, query)
+        record = session.execute_read(execute_readonly_tx, query)
 
         if record and record[record_field_name]:
             # Convert the list of nodes to a list of dicts
@@ -1405,7 +1405,7 @@ def get_collection_datasets_data_access_levels(neo4j_driver, uuid):
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(execute_readonly_tx, query)
+        record = session.execute_read(execute_readonly_tx, query)
 
         if record and record[record_field_name]:
             # Just return the list of values
@@ -1441,7 +1441,7 @@ def get_collection_datasets_statuses(neo4j_driver, uuid):
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(execute_readonly_tx, query)
+        record = session.execute_read(execute_readonly_tx, query)
 
         if record and record[record_field_name]:
             # Just return the list of values
@@ -1593,7 +1593,7 @@ def get_upload_datasets(neo4j_driver, uuid, property_key = None, properties_to_e
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(execute_readonly_tx, query)
+        record = session.execute_read(execute_readonly_tx, query)
 
         if record and record[record_field_name]:
             if property_key:
@@ -1632,7 +1632,7 @@ def get_found_dataset_uuids(neo4j_driver, uuids):
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(execute_readonly_tx, query)
+        record = session.execute_read(execute_readonly_tx, query)
 
         uuids_list = record[record_field_name]
 
@@ -1664,7 +1664,7 @@ def get_component_dataset_uuids(neo4j_driver, uuid):
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(execute_readonly_tx, query)
+        record = session.execute_read(execute_readonly_tx, query)
 
         uuids_list = record[record_field_name]
 
@@ -1701,7 +1701,7 @@ def count_attached_published_datasets(neo4j_driver, entity_type, uuid):
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(execute_readonly_tx, query)
+        record = session.execute_read(execute_readonly_tx, query)
 
         count = record[record_field_name]
 
@@ -1752,7 +1752,7 @@ def get_sample_direct_ancestor(neo4j_driver, uuid, property_key = None, properti
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(execute_readonly_tx, query)
+        record = session.execute_read(execute_readonly_tx, query)
 
         if record and record[record_field_name]:
             if property_key:
