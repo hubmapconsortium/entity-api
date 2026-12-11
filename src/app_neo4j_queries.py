@@ -42,7 +42,7 @@ def check_connection(neo4j_driver):
     # Sessions will often be created and destroyed using a with block context
     with neo4j_driver.session() as session:
         # Returned type is a Record object
-        record = session.read_transaction(schema_neo4j_queries.execute_readonly_tx, query)
+        record = session.execute_read(schema_neo4j_queries.execute_readonly_tx, query)
 
         # When record[record_field_name] is not None (namely the cypher result is not null)
         # and the value equals 1
@@ -92,7 +92,7 @@ def get_entities_by_type(neo4j_driver, entity_type, property_key = None):
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(schema_neo4j_queries.execute_readonly_tx, query)
+        record = session.execute_read(schema_neo4j_queries.execute_readonly_tx, query)
 
         if record and record[record_field_name]:
             if property_key:
@@ -344,7 +344,7 @@ def get_ancestor_organs(neo4j_driver, entity_uuid):
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(schema_neo4j_queries.execute_readonly_tx, query)
+        record = session.execute_read(schema_neo4j_queries.execute_readonly_tx, query)
 
         if record and record[record_field_name]:
             results = schema_neo4j_queries.nodes_to_dicts(record[record_field_name])
@@ -510,7 +510,7 @@ def get_sorted_revisions(neo4j_driver, uuid):
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(schema_neo4j_queries.execute_readonly_tx, query)
+        record = session.execute_read(schema_neo4j_queries.execute_readonly_tx, query)
 
         if record and record[record_field_name]:
             # Convert the list of nodes to a list of dicts
@@ -560,7 +560,7 @@ def get_sorted_multi_revisions(neo4j_driver, uuid, fetch_all=True, property_key=
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(schema_neo4j_queries.execute_readonly_tx, query)
+        record = session.execute_read(schema_neo4j_queries.execute_readonly_tx, query)
 
         if record and record[record_field_name] and len(record[record_field_name]) > 0:
             record[record_field_name][0].pop()  # the target will appear twice, pop it from the next list
@@ -616,7 +616,7 @@ def get_previous_revisions(neo4j_driver, uuid, property_key = None):
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(schema_neo4j_queries.execute_readonly_tx, query)
+        record = session.execute_read(schema_neo4j_queries.execute_readonly_tx, query)
 
         if record and record[record_field_name]:
             if property_key:
@@ -666,7 +666,7 @@ def get_next_revisions(neo4j_driver, uuid, property_key = None):
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(schema_neo4j_queries.execute_readonly_tx, query)
+        record = session.execute_read(schema_neo4j_queries.execute_readonly_tx, query)
 
         if record and record[record_field_name]:
             if property_key:
@@ -707,7 +707,7 @@ def is_next_revision_latest(neo4j_driver, uuid):
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(schema_neo4j_queries.execute_readonly_tx, query)
+        record = session.execute_read(schema_neo4j_queries.execute_readonly_tx, query)
 
         if record and record[record_field_name]:
             results = record[record_field_name]
@@ -743,7 +743,7 @@ def nested_previous_revisions(neo4j_driver, previous_revision_list):
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(schema_neo4j_queries.execute_readonly_tx, query)
+        record = session.execute_read(schema_neo4j_queries.execute_readonly_tx, query)
     if record[0]:
         return record
     else:
@@ -794,7 +794,7 @@ def get_provenance(neo4j_driver, uuid, depth):
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        return session.read_transaction(schema_neo4j_queries.execute_readonly_tx, query)
+        return session.execute_read(schema_neo4j_queries.execute_readonly_tx, query)
 
 
 """
@@ -830,7 +830,7 @@ def get_dataset_latest_revision(neo4j_driver, uuid, public = False):
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(schema_neo4j_queries.execute_readonly_tx, query)
+        record = session.execute_read(schema_neo4j_queries.execute_readonly_tx, query)
 
         # Only convert when record[record_field_name] is not None (namely the cypher result is not null)
         if record and record[record_field_name]:
@@ -863,7 +863,7 @@ def get_dataset_revision_number(neo4j_driver, uuid):
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(schema_neo4j_queries.execute_readonly_tx, query)
+        record = session.execute_read(schema_neo4j_queries.execute_readonly_tx, query)
 
         if record and record[record_field_name]:
             # The revision number is the count of previous revisions plus 1
@@ -894,7 +894,7 @@ def get_associated_organs_from_dataset(neo4j_driver, dataset_uuid):
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(schema_neo4j_queries.execute_readonly_tx, query)
+        record = session.execute_read(schema_neo4j_queries.execute_readonly_tx, query)
 
         if record and record[record_field_name]:
             results = schema_neo4j_queries.nodes_to_dicts(record[record_field_name])
@@ -924,7 +924,7 @@ def get_associated_samples_from_dataset(neo4j_driver, dataset_uuid):
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(schema_neo4j_queries.execute_readonly_tx, query)
+        record = session.execute_read(schema_neo4j_queries.execute_readonly_tx, query)
 
         if record and record[record_field_name]:
             results = schema_neo4j_queries.nodes_to_dicts(record[record_field_name])
@@ -954,7 +954,7 @@ def get_associated_donors_from_dataset(neo4j_driver, dataset_uuid):
     logger.debug(query)
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(schema_neo4j_queries.execute_readonly_tx, query)
+        record = session.execute_read(schema_neo4j_queries.execute_readonly_tx, query)
 
         if record and record[record_field_name]:
             results = schema_neo4j_queries.nodes_to_dicts(record[record_field_name])
@@ -1108,7 +1108,7 @@ def get_sankey_info(neo4j_driver, public_only):
     logger.debug(query)
     
     with neo4j_driver.session() as session:
-        # Because we're returning multiple things, we use session.run rather than session.read_transaction
+        # Because we're returning multiple things, we use session.run rather than session.execute_read
         result = session.run(query)
         list_of_dictionaries = []
         for record in result:
@@ -1231,7 +1231,7 @@ def get_siblings(neo4j_driver, uuid, status, prop_key, include_revisions):
              f"{prop_query_string}")
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(schema_neo4j_queries.execute_readonly_tx, query)
+        record = session.execute_read(schema_neo4j_queries.execute_readonly_tx, query)
 
         if record and record[record_field_name]:
             if prop_key:
@@ -1276,7 +1276,7 @@ def get_tuplets(neo4j_driver, uuid, status, prop_key):
              f"{prop_query_string}")
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction(schema_neo4j_queries.execute_readonly_tx, query)
+        record = session.execute_read(schema_neo4j_queries.execute_readonly_tx, query)
 
         if record and record[record_field_name]:
             if prop_key:
@@ -1312,7 +1312,7 @@ def uuids_all_exist(neo4j_driver, uuids:list):
     query = (f"MATCH (e:Entity) WHERE e.uuid IN {uuids} RETURN COUNT(e) AS {record_field_name}")
 
     with neo4j_driver.session() as session:
-        record = session.read_transaction( schema_neo4j_queries.execute_readonly_tx
+        record = session.execute_read( schema_neo4j_queries.execute_readonly_tx
                                            , query)
 
     if not record or not record[record_field_name]:
