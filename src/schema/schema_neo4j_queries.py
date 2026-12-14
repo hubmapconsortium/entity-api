@@ -48,6 +48,7 @@ def create_entity(neo4j_driver, entity_type, entity_data_dict, superclass = None
     logger.info("======create_entity() query======")
     logger.debug(query)
 
+    tx = None
     try:
         with neo4j_driver.session() as session:
             entity_dict = {}
@@ -68,7 +69,7 @@ def create_entity(neo4j_driver, entity_type, entity_data_dict, superclass = None
         # Log the full stack trace, prepend a line with our message
         logger.exception(msg)
 
-        if tx.closed() == False:
+        if tx is not None and not tx.closed():
             logger.error("Failed to commit create_entity() transaction, rollback")
 
             tx.rollback()
@@ -756,6 +757,7 @@ activity_data_dict : dict
     A dict of activity properties to be created
 """
 def link_entity_to_direct_ancestors(neo4j_driver, entity_uuid, direct_ancestor_uuids, activity_data_dict):
+    tx = None
     try:
         with neo4j_driver.session() as session:
             tx = session.begin_transaction()
@@ -783,7 +785,7 @@ def link_entity_to_direct_ancestors(neo4j_driver, entity_uuid, direct_ancestor_u
         # Log the full stack trace, prepend a line with our message
         logger.exception(msg)
 
-        if tx.closed() == False:
+        if tx is not None and not tx.closed():
             # Log the full stack trace, prepend a line with our message
             logger.error("Failed to commit link_entity_to_direct_ancestors() transaction, rollback")
             tx.rollback()
@@ -807,6 +809,7 @@ activity_uuid : str
     The uuid of the existing activity node to link to
 """
 def add_new_ancestors_to_existing_activity(neo4j_driver, new_ancestor_uuids, activity_uuid, create_activity, activity_data_dict, dataset_uuid):
+    tx = None
     try:
         with neo4j_driver.session() as session:
             tx = session.begin_transaction()
@@ -822,7 +825,7 @@ def add_new_ancestors_to_existing_activity(neo4j_driver, new_ancestor_uuids, act
         msg = "TransactionError from calling add_new_ancestors_to_existing_activity(): "
         logger.exception(msg)
 
-        if tx.closed() == False:
+        if tx is not None and not tx.closed():
             logger.error("Failed to commit add_new_ancestors_to_existing_activity() transaction, rollback")
             tx.rollback()
 
@@ -871,6 +874,7 @@ associated_collection_uuid : str
     the uuid of the associated collection
 """
 def link_publication_to_associated_collection(neo4j_driver, entity_uuid, associated_collection_uuid):
+    tx = None
     try:
         with neo4j_driver.session() as session:
             tx = session.begin_transaction()
@@ -887,7 +891,7 @@ def link_publication_to_associated_collection(neo4j_driver, entity_uuid, associa
         # Log the full stack trace, prepend a line with our message
         logger.exception(msg)
 
-        if tx.closed() == False:
+        if tx is not None and not tx.closed():
             # Log the full stack trace, prepend a line with our message
             logger.error("Failed to commit link_publication_to_associated_collection() transaction, rollback")
             tx.rollback()
@@ -913,6 +917,7 @@ dataset_uuid_list : list of str
     A list of uuids of Dataset entities which are the source of an IN_COLLECTION relationship.
 """
 def link_collection_to_datasets(neo4j_driver, collection_uuid, dataset_uuid_list):
+    tx = None
     try:
         with neo4j_driver.session() as session:
             tx = session.begin_transaction()
@@ -932,7 +937,7 @@ def link_collection_to_datasets(neo4j_driver, collection_uuid, dataset_uuid_list
         # Log the full stack trace, prepend a line with our message
         logger.exception(msg)
 
-        if tx.closed() == False:
+        if tx is not None and not tx.closed():
             # Log the full stack trace, prepend a line with our message
             logger.error("Failed to commit link_collection_to_datasets() transaction, rollback")
             tx.rollback()
@@ -953,6 +958,7 @@ previous_revision_entity_uuid : str
     The uuid of previous revision entity
 """
 def link_entity_to_previous_revision(neo4j_driver, entity_uuid, previous_revision_entity_uuids):
+    tx = None
     try:
         with neo4j_driver.session() as session:
             tx = session.begin_transaction()
@@ -965,7 +971,7 @@ def link_entity_to_previous_revision(neo4j_driver, entity_uuid, previous_revisio
         # Log the full stack trace, prepend a line with our message
         logger.exception(msg)
 
-        if tx.closed() == False:
+        if tx is not None and not tx.closed():
             # Log the full stack trace, prepend a line with our message
             logger.error("Failed to commit link_entity_to_previous_revision() transaction, rollback")
             tx.rollback()
@@ -1470,6 +1476,7 @@ def link_datasets_to_upload(neo4j_driver, upload_uuid, dataset_uuids_list):
     # E.g., ['fb6757b606ac35be7fa85062fde9c2e1', 'ku0gd44535be7fa85062fde98gt5']
     dataset_uuids_list_str = '[' + joined_str + ']'
 
+    tx = None
     try:
         with neo4j_driver.session() as session:
             tx = session.begin_transaction()
@@ -1492,7 +1499,7 @@ def link_datasets_to_upload(neo4j_driver, upload_uuid, dataset_uuids_list):
         # Log the full stack trace, prepend a line with our message
         logger.exception(msg)
 
-        if tx.closed() == False:
+        if tx is not None and not tx.closed():
             logger.error("Failed to commit link_datasets_to_upload() transaction, rollback")
 
             tx.rollback()
@@ -1519,6 +1526,7 @@ def unlink_datasets_from_upload(neo4j_driver, upload_uuid, dataset_uuids_list):
     # E.g., ['fb6757b606ac35be7fa85062fde9c2e1', 'ku0gd44535be7fa85062fde98gt5']
     dataset_uuids_list_str = '[' + joined_str + ']'
 
+    tx = None
     try:
         with neo4j_driver.session() as session:
             tx = session.begin_transaction()
@@ -1539,7 +1547,7 @@ def unlink_datasets_from_upload(neo4j_driver, upload_uuid, dataset_uuids_list):
         # Log the full stack trace, prepend a line with our message
         logger.exception(msg)
 
-        if tx.closed() == False:
+        if tx is not None and not tx.closed():
             logger.error("Failed to commit unlink_datasets_from_upload() transaction, rollback")
 
             tx.rollback()
@@ -1794,6 +1802,7 @@ def update_entity(neo4j_driver, entity_type, entity_data_dict, uuid):
     logger.info("======update_entity() query======")
     logger.debug(query)
 
+    tx = None
     try:
         with neo4j_driver.session() as session:
             entity_dict = {}
@@ -1814,7 +1823,7 @@ def update_entity(neo4j_driver, entity_type, entity_data_dict, uuid):
         # Log the full stack trace, prepend a line with our message
         logger.exception(msg)
 
-        if tx.closed() == False:
+        if tx is not None and not tx.closed():
             logger.error("Failed to commit update_entity() transaction, rollback")
 
             tx.rollback()
@@ -1941,12 +1950,7 @@ dict
     A dictionary of target entity containing all property key/value pairs
 """
 def node_to_dict(entity_node):
-    entity_dict = {}
-
-    for key, value in entity_node._properties.items():
-        entity_dict.setdefault(key, value)
-
-    return entity_dict
+    return dict(entity_node)
 
 
 """
@@ -2015,7 +2019,7 @@ a list of source nodes in neo4j
 
 Parameters
 ----------
-tx : neo4j.Session object
+tx : Neo4jTransaction object
     The neo4j.Session object instance
 source_uuid_list : list[str]
     A list of UUIDs for nodes which will have a relationship to the node with target_uuid
@@ -2027,7 +2031,7 @@ direction: str
     The relationship direction of each source node to the target node: outgoing `->` or incoming `<-`
     Neo4j CQL CREATE command supports only directional relationships
 """
-def _create_relationships_unwind_tx(tx:Neo4jSession, source_uuid_list:list, target_uuid:str
+def _create_relationships_unwind_tx(tx:Neo4jTransaction, source_uuid_list:list, target_uuid:str
                                    , relationship:Neo4jRelationshipEnum, direction:str)->None:
     logger.info("====== enter _create_relationships_unwind_tx() ======")
     incoming = direction if direction == "<-" else "-"
@@ -2138,6 +2142,7 @@ def delete_ancestor_linkages_tx(neo4j_driver, entity_uuid, ancestor_uuids):
     logger.info("======delete_ancestor_linkages_tx() query======")
     logger.debug(query)
 
+    tx = None
     try:
         with neo4j_driver.session() as session:
             tx = session.begin_transaction()
@@ -2155,7 +2160,7 @@ def delete_ancestor_linkages_tx(neo4j_driver, entity_uuid, ancestor_uuids):
         msg = "TransactionError from calling delete_ancestor_linkages_tx(): "
         logger.exception(msg)
 
-        if tx.closed() == False:
+        if tx is not None and not tx.closed():
             logger.error("Failed to commit delete_ancestor_linkages_tx() transaction, rollback")
             tx.rollback()
 

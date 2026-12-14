@@ -367,6 +367,7 @@ direct_ancestor_uuid : str
     The uuid of the direct ancestor to be linked to
 """
 def create_multiple_samples(neo4j_driver, samples_dict_list, activity_data_dict, direct_ancestor_uuid):
+    tx = None
     try:
         with neo4j_driver.session() as session:
             entity_dict = {}
@@ -403,7 +404,7 @@ def create_multiple_samples(neo4j_driver, samples_dict_list, activity_data_dict,
         # Log the full stack trace, prepend a line with our message
         logger.exception(msg)
 
-        if tx.closed() == False:
+        if tx is not None and not tx.closed():
             logger.error("Failed to commit create_multiple_samples() transaction, rollback")
 
             tx.rollback()
@@ -426,6 +427,7 @@ direct_ancestor_uuid : str
     The uuid of the direct ancestor to be linked to
 """
 def create_multiple_datasets(neo4j_driver, datasets_dict_list, activity_data_dict, direct_ancestor_uuid):
+    tx = None
     try:
         with neo4j_driver.session() as session:
             entity_dict = {}
@@ -471,7 +473,7 @@ def create_multiple_datasets(neo4j_driver, datasets_dict_list, activity_data_dic
         # Log the full stack trace, prepend a line with our message
         logger.exception(msg)
 
-        if tx.closed() == False:
+        if tx is not None and not tx.closed():
             logger.error("Failed to commit create_multiple_samples() transaction, rollback")
 
             tx.rollback()
@@ -744,7 +746,7 @@ def nested_previous_revisions(neo4j_driver, previous_revision_list):
 
     with neo4j_driver.session() as session:
         record = session.execute_read(schema_neo4j_queries.execute_readonly_tx, query)
-    if record[0]:
+    if record and record[0]:
         return record
     else:
         return None
