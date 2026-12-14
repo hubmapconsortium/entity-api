@@ -1,6 +1,6 @@
 import neo4j
 from neo4j.exceptions import TransactionError
-from neo4j import Session as Neo4jSession
+from neo4j import Transaction as Neo4jTransaction
 from schema.schema_constants import SchemaConstants, Neo4jRelationshipEnum
 import logging
 
@@ -2020,7 +2020,7 @@ a list of source nodes in neo4j
 Parameters
 ----------
 tx : Neo4jTransaction object
-    The neo4j.Session object instance
+    The Neo4jTransaction object instance
 source_uuid_list : list[str]
     A list of UUIDs for nodes which will have a relationship to the node with target_uuid
 target_uuid : str
